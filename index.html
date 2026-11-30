@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122b24">
+  <meta name="description" content="Jogue Truco Paulista contra a máquina direto no navegador.">
+  <title>Truco da Mesa — Truco Paulista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Truco da Mesa, início">
+        <span class="brand-mark" aria-hidden="true">♣</span>
+        <span>truco<span class="brand-light"> da mesa</span></span>
+      </a>
+      <span class="topbar-note"><span class="online-dot"></span> Truco Paulista</span>
+    </header>
+
+    <section id="lobby" class="lobby-view">
+      <div class="hero-copy">
+        <span class="eyebrow">A mesa está aberta</span>
+        <h1>O melhor blefe<br>é <em>cara a cara.</em></h1>
+        <p>Chame a turma, forme sua dupla e prove quem manda no truco.</p>
+        <div class="hero-stats">
+          <div><strong>4</strong><span>jogadores</span></div>
+          <div class="stat-divider"></div>
+          <div><strong>12</strong><span>pontos</span></div>
+          <div class="stat-divider"></div>
+          <div><strong>∞</strong><span>blefes</span></div>
+        </div>
+      </div>
+
+      <section class="lobby-card" aria-labelledby="lobby-title">
+        <div class="card-heading">
+          <span class="mini-icon" aria-hidden="true">♠</span>
+          <div>
+            <h2 id="lobby-title">Escolha sua mesa</h2>
+            <p>Entre com seu apelido para começar.</p>
+          </div>
+        </div>
+        <label class="field-label" for="nickname">Seu apelido</label>
+        <input id="nickname" class="text-field" maxlength="18" autocomplete="nickname" placeholder="Ex.: Zé do Zap">
+        <div class="room-actions">
+          <button id="practice-game" class="button button-practice"><span aria-hidden="true">▣</span> Jogar contra a máquina</button>
+        </div>
+        <p class="lobby-footnote"><span aria-hidden="true">●</span> Você e seu parceiro contra dois adversários controlados pelo computador.</p>
+      </section>
+      <div class="hero-decoration" aria-hidden="true">♠</div>
+    </section>
+
+    <section id="game" class="game-view is-hidden" aria-label="Mesa de Truco">
+      <div class="game-toolbar">
+        <button id="leave-game" class="text-button">← <span>Voltar ao início</span></button>
+        <div class="table-info"><span id="mode-label">TREINO</span><span id="room-label"></span></div>
+      </div>
+      <div class="scoreboard">
+        <div class="score-team team-us">
+          <span class="team-caption">SUA DUPLA</span>
+          <strong id="score-us">0</strong>
+          <span id="team-us-names" class="team-names">Você & Parceiro</span>
+        </div>
+        <div class="score-center">
+          <span class="score-label">MELHOR DE 3</span>
+          <div class="round-dots"><i></i><i></i><i></i></div>
+          <span id="hand-value" class="hand-value">VALE 1 PONTO</span>
+        </div>
+        <div class="score-team team-them">
+          <span class="team-caption">DUPLA ADVERSÁRIA</span>
+          <strong id="score-them">0</strong>
+          <span id="team-them-names" class="team-names">Adversários</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-felt">
+          <div class="table-pattern" aria-hidden="true"></div>
+          <div class="player-position player-top" id="player-2">
+            <span class="avatar">P</span><span class="player-name">Parceiro</span><span class="player-status"></span>
+          </div>
+          <div class="player-position player-left" id="player-1">
+            <span class="avatar">A</span><span class="player-name">Adversário</span><span class="player-status"></span>
+          </div>
+          <div class="player-position player-right" id="player-3">
+            <span class="avatar">A</span><span class="player-name">Adversário</span><span class="player-status"></span>
+          </div>
+          <div class="vira-area">
+            <span class="vira-caption">VIRA</span>
+            <div id="vira-card" class="playing-card vira-card"><span class="card-rank">?</span><span class="card-suit">♣</span></div>
+          </div>
+          <div id="played-cards" class="played-cards" aria-live="polite"></div>
+          <div id="table-message" class="table-message" role="status" aria-live="polite">Aguardando a primeira carta...</div>
+          <div class="player-position player-bottom" id="player-0">
+            <span class="avatar">V</span><span class="player-name">Você</span><span class="player-status"></span>
+          </div>
+          <div class="table-brand" aria-hidden="true">TRUCO DA MESA</div>
+        </div>
+      </div>
+
+      <div class="game-controls">
+        <div class="hand-area">
+          <div class="hand-heading"><span>SUA MÃO</span><span id="turn-hint">Sua vez</span></div>
+          <div id="hand-cards" class="hand-cards"></div>
+        </div>
+        <aside class="action-area">
+          <div id="action-prompt" class="action-prompt">Escolha uma carta para jogar</div>
+          <div id="action-buttons" class="action-buttons"></div>
+        </aside>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="quick-reactions" aria-label="Reações rápidas">
+          <span>MANDAR:</span>
+          <button data-reaction="👋" aria-label="Acenar">👋</button>
+          <button data-reaction="😏" aria-label="Blefe">😏</button>
+          <button data-reaction="😂" aria-label="Rir">😂</button>
+          <button data-reaction="🔥" aria-label="Fogo">🔥</button>
+        </div>
+        <div id="reaction-feed" class="reaction-feed" aria-live="polite"></div>
+        <span class="rules-note">Manilhas: ♣ &gt; ♥ &gt; ♠ &gt; ♦</span>
+      </div>
+    </section>
+    <footer class="site-footer">Feito para quem nunca recusa um truco.</footer>
+  </main>
+</body>
+</html>
